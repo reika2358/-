@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Success Mind ── 成功者脳サポートシステム</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <!-- サイドバー -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">SM</div>
+          <div>
+            <div class="brand-title">Success Mind</div>
+            <div class="brand-sub">成功者脳サポート</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-tab="dashboard">
+            <span class="nav-icon">◆</span>ダッシュボード
+          </button>
+          <button class="nav-item" data-tab="goals">
+            <span class="nav-icon">◎</span>目標管理
+          </button>
+          <button class="nav-item" data-tab="habits">
+            <span class="nav-icon">◇</span>習慣トラッキング
+          </button>
+          <button class="nav-item" data-tab="journal">
+            <span class="nav-icon">✎</span>ジャーナル
+          </button>
+          <button class="nav-item" data-tab="affirmation">
+            <span class="nav-icon">★</span>アファメーション
+          </button>
+          <button class="nav-item" data-tab="wisdom">
+            <span class="nav-icon">∞</span>成功者の知恵
+          </button>
+          <button class="nav-item" data-tab="coach">
+            <span class="nav-icon">●</span>AI コーチ
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div id="mode-badge" class="mode-badge local" title="現在のモード">
+            <span class="mode-dot"></span>
+            <span class="mode-text">ローカルモード</span>
+          </div>
+          <button id="theme-toggle" class="ghost-btn" title="テーマ切替">◐ テーマ</button>
+        </div>
+      </aside>
+
+      <!-- メイン -->
+      <main class="main">
+        <!-- ダッシュボード -->
+        <section class="tab active" id="tab-dashboard">
+          <header class="page-head">
+            <div>
+              <div class="page-eyebrow" id="today-date">—</div>
+              <h1 class="page-title">おかえりなさい <span id="user-name">あなた</span></h1>
+              <p class="page-lead">
+                成功は、毎日の小さな選択の積み重ね。今日も「成功者脳」を一緒に育てましょう。
+              </p>
+            </div>
+          </header>
+
+          <div class="grid">
+            <div class="card highlight">
+              <div class="card-label">今日のアファメーション</div>
+              <ul id="dash-affirmations" class="affirmation-list">
+                <li class="muted">右下の「生成する」を押すと、Claude が今日のあなた専用の言葉を作ります。</li>
+              </ul>
+              <div class="card-actions">
+                <button class="primary-btn" id="dash-gen-affirmation">生成する</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-label">今日の習慣</div>
+              <ul id="dash-habits" class="habit-mini-list">
+                <li class="muted">習慣を追加すると、ここに今日のチェックリストが表示されます。</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-label">進行中のゴール</div>
+              <ul id="dash-goals" class="goal-mini-list">
+                <li class="muted">まだ目標が設定されていません。</li>
+              </ul>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-row">
+                <div class="stat"><div class="stat-num" id="stat-streak">0</div><div class="stat-cap">継続日数</div></div>
+                <div class="stat"><div class="stat-num" id="stat-habits-done">0</div><div class="stat-cap">本日達成</div></div>
+                <div class="stat"><div class="stat-num" id="stat-journal">0</div><div class="stat-cap">記録数</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 目標 -->
+        <section class="tab" id="tab-goals">
+          <header class="page-head">
+            <h1 class="page-title">目標管理</h1>
+            <p class="page-lead">「いつか」ではなく「期限つきで」。明確なゴールが脳を動かします。</p>
+          </header>
+
+          <div class="card">
+            <h3 class="card-h">新しい目標を追加</h3>
+            <div class="form-row">
+              <input id="goal-title" type="text" placeholder="例: 半年で英語の本を3冊読む" />
+              <input id="goal-deadline" type="date" />
+              <button class="primary-btn" id="goal-add">追加</button>
+            </div>
+            <textarea
+              id="goal-why"
+              rows="2"
+              placeholder="なぜこの目標が大事？（WHY を書くと達成率が上がります）"
+            ></textarea>
+          </div>
+
+          <div id="goal-list" class="list"></div>
+        </section>
+
+        <!-- 習慣 -->
+        <section class="tab" id="tab-habits">
+          <header class="page-head">
+            <h1 class="page-title">習慣トラッキング</h1>
+            <p class="page-lead">小さな習慣が、未来のあなたを作る。毎日チェックして連続記録を伸ばそう。</p>
+          </header>
+
+          <div class="card">
+            <h3 class="card-h">習慣を追加</h3>
+            <div class="form-row">
+              <input id="habit-name" type="text" placeholder="例: 朝5分の瞑想" />
+              <button class="primary-btn" id="habit-add">追加</button>
+            </div>
+          </div>
+
+          <div id="habit-list" class="list"></div>
+        </section>
+
+        <!-- ジャーナル -->
+        <section class="tab" id="tab-journal">
+          <header class="page-head">
+            <h1 class="page-title">ジャーナル</h1>
+            <p class="page-lead">書くことで気づき、振り返ることで成長する。</p>
+          </header>
+
+          <div class="card">
+            <h3 class="card-h">今日のジャーナル</h3>
+            <textarea
+              id="journal-entry"
+              rows="8"
+              placeholder="今日の出来事、学び、感じたこと、明日への思いを自由に書きましょう..."
+            ></textarea>
+            <div class="card-actions split">
+              <button class="ghost-btn" id="journal-save">保存だけする</button>
+              <button class="primary-btn" id="journal-reflect">AIに振り返ってもらう</button>
+            </div>
+            <div id="journal-reflection" class="reflection hidden"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-h">過去の記録</h3>
+            <div id="journal-list" class="list"></div>
+          </div>
+        </section>
+
+        <!-- アファメーション -->
+        <section class="tab" id="tab-affirmation">
+          <header class="page-head">
+            <h1 class="page-title">アファメーション</h1>
+            <p class="page-lead">言葉が現実を作る。毎日、自分に語りかけよう。</p>
+          </header>
+
+          <div class="card">
+            <h3 class="card-h">今日のアファメーションを生成</h3>
+            <input id="aff-theme" type="text" placeholder="テーマ（例: 自信、豊かさ、行動力）" />
+            <div class="card-actions">
+              <button class="primary-btn" id="aff-generate">Claude で生成する</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-h">あなたのアファメーション集</h3>
+            <ul id="aff-list" class="affirmation-list big"></ul>
+          </div>
+        </section>
+
+        <!-- 成功者の知恵 -->
+        <section class="tab" id="tab-wisdom">
+          <header class="page-head">
+            <h1 class="page-title">成功者の知恵</h1>
+            <p class="page-lead">古今東西の偉人から学ぶ、今日の一手。</p>
+          </header>
+
+          <div class="card">
+            <div class="form-row">
+              <input id="wisdom-topic" type="text" placeholder="知りたいテーマ（例: 失敗からの立ち直り方）" />
+              <button class="primary-btn" id="wisdom-generate">知恵を求める</button>
+            </div>
+          </div>
+
+          <div id="wisdom-result" class="card wisdom-card hidden"></div>
+          <div id="wisdom-history" class="list"></div>
+        </section>
+
+        <!-- AIコーチ -->
+        <section class="tab" id="tab-coach">
+          <header class="page-head">
+            <h1 class="page-title">AI コーチ</h1>
+            <p class="page-lead">行き詰まったら、いつでも話しかけてください。</p>
+          </header>
+
+          <div class="card chat-card">
+            <div id="chat-log" class="chat-log">
+              <div class="chat-msg assistant">
+                こんにちは。今日はどんなことを一緒に考えたいですか？目標のこと、悩み、今日の出来事、何でも大丈夫です。
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <textarea id="chat-input" rows="2" placeholder="メッセージを入力..."></textarea>
+              <button class="primary-btn" id="chat-send">送信</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

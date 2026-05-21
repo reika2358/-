@@ -1,0 +1,25 @@
+{
+  "name": "success-mind",
+  "version": "1.0.0",
+  "description": "成功者脳になるためのサポートシステム",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "success",
+    "mindset",
+    "coaching",
+    "claude"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}
